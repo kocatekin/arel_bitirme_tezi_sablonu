@@ -1,0 +1,201 @@
+%%
+%% Arel_tez.sty
+%% A LaTeX style file for thesis formatting at Istanbul Arel University
+%%
+%% Prepared by Asst. Prof. Tuğberk Kocatekin
+%% Computer Engineering Department
+%% Istanbul Arel University
+%%
+%% Version: 1.0
+%% Date: 2023
+%% 
+
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arel_tez}
+
+%\RequirePackage[a4paper]{geometry}
+
+%% Bilgilendirme
+%% Turkce icin babel kullandigimizda, "=" isareti sorun cikariyor. O yuzden asagidaki gibi bir cozum var.
+%% https://tex.stackexchange.com/questions/32178/usepackageturkishbabel-and-includegraphics-inconcistency
+
+\RequirePackage[turkish, shorthands=:!]{babel}
+\RequirePackage{xkeyval}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{setspace}
+\RequirePackage{hyperref}
+
+
+
+\titleformat{\chapter}
+{\large\bfseries\centering}{\thechapter.}{14pt}{}
+
+\titleformat{\section}[block]{\normalfont\bfseries}{\thesection}{1em}{}
+%
+%\ExecuteOptions{letterpaper,oneside,openright}
+%\ExecuteOptions{normalmargins,onehalfspaced,singlespacednotes}
+%%
+
+
+
+
+\newcommand\ozetname{\"OZET}
+\renewcommand\contentsname{İçindekiler}
+
+%%add list of figures and tables to toc
+%\addcontentsline{toc}{chapter}{\listfigurename}%
+%\addcontentsline{toc}{chapter}{\listtablename}%
+
+%%
+
+%prelim - in order to show roman in the first pages
+
+\newenvironment*{preliminary}%
+{
+	\pagestyle{plain}
+	\pagenumbering{roman}
+}
+{
+	\cleardoublepage
+	\pagenumbering{arabic}
+}
+
+%%%
+
+
+\newcommand*{\derece}[1]%
+{\ifx\empty#1\empty\else\gdef\@derece{#1}\fi}
+
+\newcommand*{\departman}[1]%
+{\ifx\empty#1\empty\else\gdef\@departman{#1}\fi}
+
+\newcommand*{\mezuniyetyili}[1]%
+{\ifx\empty#1\empty\else\gdef\@mezuniyetyili{#1}\fi}
+
+\newcommand*{\ogrenciadi}[1]%
+{\ifx\empty#1\empty\else\gdef\@ogrenciadi{#1}\fi}
+
+\newcommand*{\ogrencino}[1]%
+{\ifx\empty#1\empty\else\gdef\@ogrencino{#1}\fi}
+
+\newcommand*{\baslik}[1]%
+{\ifx\empty#1\empty\else\gdef\@baslik{#1}\fi}
+
+\newcommand*{\ingilizcebaslik}[1]%
+{\ifx\empty#1\empty\else\gdef\@ingilizcebaslik{#1}\fi}
+
+\newcommand*{\danisman}[1]%
+{\ifx\empty#1\empty\else\gdef\@danisman{#1}\fi}
+
+
+\renewcommand*{\maketitle}%
+{
+			\begin{titlepage}
+
+			\begin{center}
+			\mbox{}
+%			\vfill
+%			\begin{figure}[h]
+%				\centering
+%				\includegraphics[width=0.1\linewidth]{logo}
+%			\end{figure}
+			{\bf T.C.}\\
+			{\bf  İSTANBUL AREL ÜNİVERSİTESİ}\\
+			{\bf  MÜHENDİSLİK FAKÜLTESİ}\\
+			{\bf  BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ}\\
+			\vfill
+			\begin{figure}[h]
+				\centering
+				\includegraphics[width=0.3\linewidth]{logo}
+			\end{figure}
+			
+			
+			
+			{\vspace{2cm}}
+			{\bf \Large \@baslik}\\
+			\vfill
+			\textbf{} \\
+%			\vfill
+			{\@ogrenciadi \\ (\@ogrencino})\\
+			\vfill
+			\textbf{Danışman:} \\
+			%\vfill
+			{\@danisman}\\
+			\vfill
+%			\textit{
+%			A thesis submitted in partial fullfillment of the requirements\\
+%			for the degree of\\ {\@derece} in
+%			{\@departman}\\
+%			T.C. Istanbul Arel University\\
+%		}
+			\vfill
+			{İstanbul, \@mezuniyetyili} \\
+			\vspace{.01\textheight}
+			\mbox{}
+		\end{center}
+		\setcounter{page}{1}
+		\end{titlepage}
+		\setcounter{page}{2}
+			
+	}
+		
+		
+\renewenvironment*{abstract}
+{
+	%	\clearpage
+%	\addcontentsline{toc}{chapter}{\uppercase{\abstractname}}
+	\begin{center}
+		{\@ingilizcebaslik} \\
+		\vspace{1cm}
+		{\centering \large \bfseries İngilizce Özet}
+		\vspace{9pt}
+	\end{center}
+	%writes here
+	\begingroup
+}
+	{\par\endgroup\newpage}
+
+
+
+
+\newenvironment*{ozet}%
+{
+%	\clearpage
+%\addcontentsline{toc}{chapter}{\uppercase{\ozetname}}
+	\begin{center}
+		{\@baslik} \\
+		\vspace{1cm}
+		{\centering \large \bfseries Özet}
+		\vspace{9pt}
+	\end{center}
+	\begingroup		
+}
+{\par\endgroup\newpage}
+
+%onsoz
+\newenvironment*{onsoz}
+{
+
+	\begin{center}
+	 	\vspace*{1cm}
+	     
+		{\centering \large \bfseries ÖNSÖZ \par}
+		\vspace{9pt}
+	\end{center}
+	\begingroup
+}
+{
+	\vspace{2cm}
+	\hfill \@ogrenciadi 
+	 
+	\hfill \@mezuniyetyili 
+	\par\endgroup
+	\newpage
+}
+
+
+
+

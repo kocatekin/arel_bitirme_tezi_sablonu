@@ -1,0 +1,208 @@
+%A sample thesis file for undergraduate students 
+%T.C. Istanbul Arel University
+%Computer Engineering & Software Engineering
+\documentclass[12pt]{report}
+\usepackage{arel_tez}
+\usepackage[top= 1cm, bottom= 2.54cm, left= 3.17cm, right= 3.17cm]{geometry}
+
+\usepackage[utf8]{inputenc}   % For pdflatex
+
+
+
+
+%%%% Tanımlamalar %%%%
+
+\derece{Bachelor of Science}
+\departman{Bilgisayar Mühendisliği}
+\mezuniyetyili{Haziran 2023}
+\ogrenciadi{Öğrenci Adı ve Soyadı}
+\ogrencino{Öğrenci Numarası}
+\baslik{TEZ BAŞLIĞI}
+\ingilizcebaslik{TEZIN İNGİLİZCE ADI}
+\danisman{Danışman Unvanı Adı Soyadı} 
+
+
+\begin{document}
+
+\setstretch{1.4}
+\maketitle
+	
+
+\begin{preliminary}
+	
+
+	\begin{onsoz}
+		Sayfanın en üst kısmına, ortalayacak şekilde büyük ve koyu harflerle ÖNSÖZ yazılır. Önsözde çalışmaya katkıda bulunan kişi, kurum ve kuruluşlara yer verilir. Bunun yanı sıra öğrenci önsözde konuyu niçin seçmiş olduğuna dair bilgilere yer verebilir. Tipik olarak, önsöz, yarım sayfa ile bir sayfa uzunluğundadır.
+	
+	\end{onsoz}
+
+	
+\newpage
+
+%%%%%%% Türkçe ÖZET %%%%%%%
+\begin{ozet}
+	Türkçe özet
+\end{ozet}
+
+
+%%%%%% İngilizce ÖZET %%%%%%%
+\begin{abstract}
+	Write abstract here
+\end{abstract}
+
+
+%%%%%%%%%%BU BÖLGEDE DEĞİŞİKLİK YAPMAYIN%%%%%%%%%%%%%%%
+%Add Table of Contents
+\setstretch{1.0}
+\tableofcontents
+
+%Add List of Figures
+\listoffigures
+\addcontentsline{toc}{chapter}{\listfigurename}%
+
+%Add List of Table
+\listoftables
+\addcontentsline{toc}{chapter}{\listtablename}%
+
+
+\end{preliminary}
+\setstretch{1.5}
+
+
+%%%%%TEZ BURADAN BAŞLIYOR%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Giriş}
+
+Bu bölümde çalışmanızın konusunu tanıtır, neden önemli olduğunu açıklar ve tezinizin amacını belirtirsiniz. Ayrıca kapsam ve sınırlamaları burada yazabilirsiniz.
+
+LaTeX kullanım için bilgi veren rehberi klasör içerisinde bulabilirsiniz.
+
+
+
+\chapter{Literatür Taraması}
+
+Bu bölümde, çalıştığınız alan ile ilgili daha önce yapılan çalışmaları, kullanılan yöntemleri ve mevcut yaklaşımların güçlü/zayıf yanlarını açıklarsınız. Bu çalışmalara aşağıdaki gibi atıf verebilirsiniz. Atıf sistemi IEEE olarak belirlenmiştir ve LaTeX tarafından otomatik olarak oluşturulur. Yapmanız gereken şey, atıf yapacağınız çalışmanın BibTeX verisini alıp, klasör içerisinde bulunan \verb|references.bib| dosyasına eklemektir. Aşağıda örnek bir paragraf yer almaktadır.
+
+Kocatekin ve Caliskan \cite{kocatekin2023adaptation}, kısıtlı kaynaklara sahip IoT cihazlarının güvenliği için görsel kriptografi temelli \textit{n-out-of-n gizli paylaşım şeması}na dayalı yeni bir iletişim modeli önermektedir. Çalışma, merkezi hub’a bağımlılığı ortadan kaldırarak cihazların işbirliğiyle mesaj iletimi sağlamayı hedeflemekte ve böylece tek hata noktası riskini azaltmaktadır. Önerilen yöntem, düşük hesaplama gücü gereksinimi ile senkronizasyon, bellek kullanımı ve saldırılara karşı dayanıklılık gibi konuları ele almakta, ayrıca alternatif topolojilerle ölçeklenebilirlik sorunlarına çözüm sunmaktadır.
+
+
+\chapter{Yöntem ve Uygulama}
+
+Bu bölümde proje geliştirme süreci ve kullanılan yöntemleri anlatmanız gerekir. Sistem tasarımı sırasında kullandığınız flowchartlar, UML diyagramları burada yer almalıdır. Bununla birlikte kullandığınız teknolojiler ve bunlar hakkında bilgiler de burada olmalıdır. 
+
+\section{Kullanılan Yöntem ve Araçlar}
+Bu çalışmada Python programlama dili ve Flask web çatısı kullanılmıştır. 
+Veri tabanı yönetimi için PostgreSQL tercih edilmiş, görselleştirmeler için Chart.js kütüphanesi kullanılmıştır. 
+Bu araçların seçimi açık kaynak olmaları ve öğrenme eğrisinin görece düşük olması nedeniyle yapılmıştır.
+
+
+\section{Akış Diyagramı}
+Projenin işleyiş süreci Şekil~\ref{fig:flowchart}’te akış diyagramı ile gösterilmektedir. 
+Kullanıcı giriş yaptıktan sonra sistem, veri tabanına bağlanmakta ve gerekli sorgular gerçekleştirilerek sonuçları ekrana getirmektedir.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{example-image}
+\caption{Projenin temel akış diyagramı}
+\label{fig:flowchart}
+\end{figure}
+
+
+\section{UML Diyagramları}
+Sınıf yapısı ve nesneler arası ilişkiler UML diyagramı ile modellenmiştir (Şekil~\ref{fig:uml}). 
+Bu yapı, sistemin modüler ve genişletilebilir olmasını sağlamaktadır.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{example-image}
+\caption{Örnek UML sınıf diyagramı}
+\label{fig:uml}
+\end{figure}
+
+
+
+\section{Sistem Mimarisi}
+
+Uygulamanın istemci-sunucu yapısı Şekil~\ref{fig:architecture}’te gösterilmektedir. 
+Kullanıcı arayüzünden gelen istekler Flask sunucusuna ulaşmakta, veri tabanı işlemleri PostgreSQL üzerinde yapılmakta 
+ve sonuçlar JSON formatında istemciye geri dönmektedir.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{example-image}
+\caption{Uygulamanın istemci-sunucu mimarisi}
+\label{fig:architecture}
+\end{figure}
+
+\section{Uygulama Ekran Görüntüleri}
+
+Geliştirilen yazılımın kullanıcı arayüzüne ilişkin ekran görüntüsü Şekil~\ref{fig:screenshot}’te verilmiştir. 
+Kullanıcı giriş formu, veri yükleme ve rapor görüntüleme modülleri uygulamanın temel bileşenlerini oluşturmaktadır.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{example-image}
+\caption{Uygulama arayüzünden örnek ekran görüntüsü}
+\label{fig:screenshot}
+\end{figure}
+
+
+
+
+
+Örneğin Denklem~\ref{eq:ornekdenklem} kullandığınız algoritmanın temelini gösterebilir:
+
+\begin{equation}
+E = mc^2
+\label{eq:ornekdenklem}
+\end{equation}
+
+
+Ayrıca Tablo~\ref{tab:ornek} ve Şekil~\ref{fig:logo} gibi öğeler de burada yer alabilir. Tez içerisinde kullanılan şekil, tablo ya da herhangi bir denkleme kesinlikle metin içerisinde atıf verilmek zorundadır. Eğer atıf verilmiyorsa, orada olmalarına da gerek yok demektir.
+
+\begin{table}[h]
+\centering
+\caption{Örnek Tablo Başlığı}
+\label{tab:ornek}
+\begin{tabular}{|c|c|c|}
+\hline
+Parametre & Değer 1 & Değer 2 \\
+\hline
+A & 10 & 20 \\
+B & 15 & 25 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=1cm,height=1cm]{logo.png}
+	\caption{Üniversite logosu}
+	\label{fig:logo}
+\end{figure}
+
+\chapter{Uygulama}
+
+Bu bölümde, seçilen yöntemlerin proje kapsamında nasıl hayata geçirildiği anlatılmalıdır. Kullanılan araçlar, kütüphaneler, veri setleri ve geliştirme ortamı, sistemin nasıl kodlandığı ve uygulandığını detaylandırmalıdır. Uygulamanın ekran görüntüleri, test senaryoları veya örnek çıktı sonuçları bu bölümde sunulacaktır. 
+
+\chapter{Sonuçlar ve Tartışma}
+
+Sonuçlar ve tartışma bölümünde öğrenciler, uygulamalarının çıktılarından elde ettikleri bulguları tablo ve grafiklerle sunmalıdır. Örneğin doğruluk oranları, performans ölçümleri veya test başarıları burada yer almalıdır. Bu sonuçlar sadece sunulmakla kalmamalı, aynı zamanda literatürdeki benzer çalışmalarla kıyaslanarak tartışılmalıdır. Öğrenciler kendi yöntemlerinin güçlü ve zayıf yönlerini değerlendirmeli, hangi koşullarda başarılı olduklarını ve hangi kısıtlar altında yetersiz kaldıklarını açıklamalıdır. Bu bölüm, çalışmanın bilimsel katkısını göstermesi açısından oldukça önemlidir.
+
+
+
+\chapter{Sonuç}
+
+Sonuç bölümünde öğrenciler, yaptıkları çalışmayı genel hatlarıyla değerlendirip elde ettikleri katkıları özetlemelidir. Çalışmanın pratik veya akademik açıdan ne ifade ettiği açıklanmalı, öğrenilen dersler kısaca belirtilmelidir. Ayrıca, gelecekte yapılabilecek geliştirmelere ve farklı yönelimlere dair öneriler sunulmalıdır. Bu bölüm, projeyi tamamlayıcı bir değerlendirme ve ileriye dönük bir bakış niteliği taşımalıdır.
+
+
+
+%%%% Bibliography %%%%
+%% Burası referans bölümünü otomatik olarak oluşturacak. Burada bir değişiklik yapmayın.
+\bibliographystyle{IEEEtran}
+\bibliography{references} %thesis.bib
+\end{document}
+	
