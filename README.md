@@ -1,0 +1,1 @@
+# arel_bitirme_tezi_sablonu
